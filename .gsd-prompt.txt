@@ -1,0 +1,15 @@
+You are running FULLY AUTONOMOUSLY in a headless session. There is NO human available. You MUST NOT use the AskUserQuestion tool under any circumstance. For every decision, grey area, or clarification that the Get Shit Done (GSD) workflow would normally ask a human, decide it yourself using REQUIREMENTS.md as the source of truth, briefly record the decision, and proceed. Never pause waiting for input.
+
+CONTEXT: The current directory (~/gsd-ralph-morse) already contains REQUIREMENTS.md and an initialized git repo. REQUIREMENTS.md fully specifies a tiny, STATELESS morse-code encode/decode CLI (single-file Python 3, stdlib only, pytest). It intentionally has no file persistence — keep it minimal.
+
+TASK — run GSD PLANNING ONLY (do NOT implement code):
+
+1. Invoke the `gsd-new-project` skill to scaffold .planning/ (PROJECT.md, ROADMAP.md, config, STATE). Use REQUIREMENTS.md as the vision/spec. This is a tiny project: a SINGLE milestone with a SINGLE phase is correct. If asked about tech stack / AI framework, the answer is fixed: single-file Python 3 with stdlib only (argparse + sys), pytest for tests, NO external frameworks, NO AI/LLM integration. Skip any AI-integration phase.
+
+2. Invoke the `gsd-plan-phase 1` skill to produce a detailed, EXECUTABLE, test-driven PLAN.md for phase 1. The plan must cover: encode and decode subcommands; the exact format rules (space between letters, " / " between words); case-insensitive encode; uppercase decode output; error handling (unencodable char on encode -> stderr + exit 1; invalid morse token on decode -> stderr + exit 1; empty input -> blank line + exit 0); and MUST map to all 8 edge cases listed in REQUIREMENTS.md as concrete test tasks. Target runtime environment is Linux/Python 3.12 (this is the done-gate environment; do NOT require Windows compatibility).
+
+3. Commit all .planning/ artifacts with git (message in your own words).
+
+DO NOT write morse.py or any implementation — planning only; a separate executor will implement it.
+
+When finished, print a plain-text summary: the list of files created under .planning/, and the total number of TDD tasks in the phase plan.
