@@ -34,11 +34,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Invalid input fails loudly: an unencodable character in `encode` or an invalid Morse token in `decode` prints a Traditional-Chinese error to stderr and exits 1
   4. Empty-string input to either subcommand prints a blank line and exits 0 (not treated as an error)
   5. `python3 -m pytest test_morse.py -q` passes fully, with a test for each of the 8 edge cases in the root REQUIREMENTS.md
-**Plans**: TBD
+**Plans**: 1 plan
 **UI hint**: no
 
 Plans:
-- [ ] 01-01: TBD (refined during plan-phase)
+- [ ] 01-01-PLAN.md — Test-driven single-file morse.py (encode/decode/error paths) proven by test_morse.py covering all 8 edge cases
 
 ## Progress
 
@@ -47,4 +47,4 @@ Phases execute in numeric order: 1
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Morse Encode/Decode CLI | 0/TBD | Not started | - |
+| 1. Morse Encode/Decode CLI | 0/1 | Not started | - |
